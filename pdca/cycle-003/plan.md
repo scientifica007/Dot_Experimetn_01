@@ -1,0 +1,3 @@
+# Cycle 003 · PLAN · M3 complete PDCA and risks
+2026-12-06 UTC. Baseline: M2 checkpoint bb69f8a74d126e6e798c522c45debbe2df099257.
+Implement ordered transitions, date and project linkage, timestamped activities, visible checks and corrections, follow-up cycles and risk scoring (R04–R09). Expect the browser to reject premature advancement and uncorrected failed checks; a duly documented open correction permits completion without success and remains visible. Retain the original failed result when resolving it. Exit on unit and browser coverage of these cases plus 3×4=12 and the open-risk filter. No product-wide acceptance claim.

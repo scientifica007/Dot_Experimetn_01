@@ -1,0 +1,127 @@
+{
+  "locales": [
+    {
+      "locale": "en",
+      "viewports": [
+        "360x800",
+        "1366x768"
+      ],
+      "report": true
+    },
+    {
+      "locale": "fr",
+      "viewports": [
+        "360x800",
+        "1366x768"
+      ],
+      "report": true
+    },
+    {
+      "locale": "ar",
+      "viewports": [
+        "360x800",
+        "1366x768"
+      ],
+      "report": true
+    }
+  ],
+  "axe": [
+    {
+      "screen": "portfolio-en-360",
+      "violations": [],
+      "critical": []
+    },
+    {
+      "screen": "project-fr-1366",
+      "violations": [],
+      "critical": []
+    },
+    {
+      "screen": "report-ar-360",
+      "violations": [],
+      "critical": []
+    },
+    {
+      "screen": "cycle-ar-360",
+      "violations": [],
+      "critical": []
+    }
+  ],
+  "keyboard": [
+    "Tab reveals skip link, Enter focuses main, Tab shows focus on New project, Enter opens editor, Tab reaches labeled title."
+  ],
+  "network": [
+    "http://127.0.0.1:33903/",
+    "http://127.0.0.1:33903/style.css",
+    "http://127.0.0.1:33903/ui.js",
+    "http://127.0.0.1:33903/core.js",
+    "http://127.0.0.1:33903/offline.js",
+    "http://127.0.0.1:33903/backup-ui.js",
+    "http://127.0.0.1:33903/report.js",
+    "http://127.0.0.1:33903/pdca-ui.js",
+    "http://127.0.0.1:33903/i18n.js",
+    "http://127.0.0.1:33903/pdca.js",
+    "http://127.0.0.1:33903/sw.js",
+    "http://127.0.0.1:33903/",
+    "http://127.0.0.1:33903/backup-ui.js",
+    "http://127.0.0.1:33903/core.js",
+    "http://127.0.0.1:33903/i18n.js",
+    "http://127.0.0.1:33903/index.html",
+    "http://127.0.0.1:33903/offline.js",
+    "http://127.0.0.1:33903/pdca-ui.js",
+    "http://127.0.0.1:33903/pdca.js",
+    "http://127.0.0.1:33903/report.js",
+    "http://127.0.0.1:33903/style.css",
+    "http://127.0.0.1:33903/ui.js",
+    "http://127.0.0.1:33903/",
+    "http://127.0.0.1:33903/style.css",
+    "http://127.0.0.1:33903/ui.js",
+    "http://127.0.0.1:33903/core.js",
+    "http://127.0.0.1:33903/offline.js",
+    "http://127.0.0.1:33903/backup-ui.js",
+    "http://127.0.0.1:33903/report.js",
+    "http://127.0.0.1:33903/pdca-ui.js",
+    "http://127.0.0.1:33903/i18n.js",
+    "http://127.0.0.1:33903/pdca.js",
+    "http://127.0.0.1:33903/",
+    "http://127.0.0.1:33903/style.css",
+    "http://127.0.0.1:33903/ui.js",
+    "http://127.0.0.1:33903/core.js",
+    "http://127.0.0.1:33903/offline.js",
+    "http://127.0.0.1:33903/backup-ui.js",
+    "http://127.0.0.1:33903/report.js",
+    "http://127.0.0.1:33903/pdca-ui.js",
+    "http://127.0.0.1:33903/i18n.js",
+    "http://127.0.0.1:33903/pdca.js",
+    "http://127.0.0.1:33903/",
+    "http://127.0.0.1:33903/style.css",
+    "http://127.0.0.1:33903/ui.js",
+    "http://127.0.0.1:33903/core.js",
+    "http://127.0.0.1:33903/offline.js",
+    "http://127.0.0.1:33903/backup-ui.js",
+    "http://127.0.0.1:33903/report.js",
+    "http://127.0.0.1:33903/pdca-ui.js",
+    "http://127.0.0.1:33903/i18n.js",
+    "http://127.0.0.1:33903/pdca.js",
+    "http://127.0.0.1:33903/",
+    "http://127.0.0.1:33903/style.css",
+    "http://127.0.0.1:33903/ui.js",
+    "http://127.0.0.1:33903/core.js",
+    "http://127.0.0.1:33903/offline.js",
+    "http://127.0.0.1:33903/backup-ui.js",
+    "http://127.0.0.1:33903/report.js",
+    "http://127.0.0.1:33903/pdca-ui.js",
+    "http://127.0.0.1:33903/i18n.js",
+    "http://127.0.0.1:33903/pdca.js",
+    "http://127.0.0.1:33903/",
+    "http://127.0.0.1:33903/style.css",
+    "http://127.0.0.1:33903/ui.js",
+    "http://127.0.0.1:33903/core.js",
+    "http://127.0.0.1:33903/offline.js",
+    "http://127.0.0.1:33903/backup-ui.js",
+    "http://127.0.0.1:33903/report.js",
+    "http://127.0.0.1:33903/pdca-ui.js",
+    "http://127.0.0.1:33903/i18n.js",
+    "http://127.0.0.1:33903/pdca.js"
+  ]
+}

@@ -1,0 +1,47 @@
+name: PPMS verification
+on:
+  push:
+    branches: ['dot/development']
+  pull_request:
+    branches: ['main']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PPMS_PLAYWRIGHT_BROWSER: '1'
+      PPMS_REQUIRE_DOWNLOAD: '1'
+      PPMS_BROWSER_EVIDENCE: test-results/browser
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Locked dependencies and browser
+        run: |
+          node --version
+          npm --version
+          test "$(npm --version)" = "11.19.1"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium
+      - name: Lint, deterministic build and acceptance tests
+        run: |
+          npm run lint
+          npm run build
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/ppms-before.sha256
+          npm run coverage
+          sha256sum -c /tmp/ppms-before.sha256
+      - name: Preserve build and test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ppms-evidence-${{ github.sha }}
+          path: |
+            dist/
+            test-results/
+            coverage/coverage-final.json
+            coverage/coverage-summary.json
+          if-no-files-found: warn

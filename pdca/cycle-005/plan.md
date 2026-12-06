@@ -1,0 +1,3 @@
+# Cycle 005 · PLAN · M5 offline, languages, accessibility and responsive layout
+2026-12-06 UTC. Baseline: M4 checkpoint 88fc98e82e618be3c80d8293d691ea4b9ae0a2fc.
+Implement a build-versioned cache of same-origin application resources, with staged browser-controlled activation, offline-readiness indication, and no third-party runtime assets. Test normal production build while offline, all three locale workflows, Arabic direction and both viewports, including printable report. Inspect screen evidence; run representative axe scans and keyboard checks. R15–R18. Exit on browser evidence with no serious/critical findings and no page overflow. Formal release-wide manual audit and CI rerun remain M6.

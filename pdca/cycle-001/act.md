@@ -1,0 +1,2 @@
+# Cycle 001 · ACT · 2026-12-06 UTC
+Use version-locked npm-packaged headless Chromium to avoid the cloud browser download failure; the browser probe passed on a clean locked install. Retain a documented executable override for Linux reproductions. Continue with M2: product workflow tests for storage, projects, objectives, tasks and search. No acceptance criterion changed. External acceptance remains pending.
