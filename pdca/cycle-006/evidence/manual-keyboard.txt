@@ -1,0 +1,49 @@
+Desktop 1366x768; keyboard operator walkthrough, no clicks.
+Tab {"tag":"A","id":"","name":null,"text":"Skip to content","outline":"solid","ariaInvalid":null}
+Enter {"tag":"MAIN","id":"main-content","name":null,"text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"BUTTON","id":"new-project","name":null,"text":"New project","outline":"solid","ariaInvalid":null}
+Enter {"tag":"H3","id":"edit-heading","name":null,"text":"","outline":"auto","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-title","name":"title","text":"","outline":"solid","ariaInvalid":null}
+Shift+Tab {"tag":"SELECT","id":"language","name":null,"text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-title","name":"title","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"TEXTAREA","id":"field-description","name":"description","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-startDate","name":"startDate","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-startDate","name":"startDate","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-startDate","name":"startDate","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-startDate","name":"startDate","text":"","outline":"none","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-endDate","name":"endDate","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-endDate","name":"endDate","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-endDate","name":"endDate","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-endDate","name":"endDate","text":"","outline":"none","ariaInvalid":null}
+Tab {"tag":"SELECT","id":"field-status","name":"status","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"BUTTON","id":"","name":null,"text":"Save","outline":"solid","ariaInvalid":null}
+Enter {"tag":"INPUT","id":"field-title","name":"title","text":"","outline":"solid","ariaInvalid":"true"}
+Empty error: Enter a valid value.
+Tab {"tag":"TEXTAREA","id":"field-description","name":"description","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-startDate","name":"startDate","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-startDate","name":"startDate","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-startDate","name":"startDate","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-startDate","name":"startDate","text":"","outline":"none","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-endDate","name":"endDate","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-endDate","name":"endDate","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-endDate","name":"endDate","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"INPUT","id":"field-endDate","name":"endDate","text":"","outline":"none","ariaInvalid":null}
+Tab {"tag":"SELECT","id":"field-status","name":"status","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"BUTTON","id":"","name":null,"text":"Save","outline":"solid","ariaInvalid":null}
+Enter {"tag":"BUTTON","id":"new-project","name":null,"text":"New project","outline":"solid","ariaInvalid":null}
+Save: Saved.
+Project: Keyboard audit
+Tab {"tag":"INPUT","id":"control-query","name":"query","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"SELECT","id":"control-scope","name":"scope","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"SELECT","id":"control-archiveFilter","name":"archiveFilter","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"SELECT","id":"control-taskState","name":"taskState","text":"","outline":"solid","ariaInvalid":null}
+Tab {"tag":"BUTTON","id":"apply-filter","name":null,"text":"Filter","outline":"solid","ariaInvalid":null}
+Tab {"tag":"BUTTON","id":"","name":null,"text":"Open","outline":"solid","ariaInvalid":null}
+Enter {"tag":"H2","id":"page-heading","name":null,"text":"","outline":"auto","ariaInvalid":null}
+Project view: Keyboard audit
+Tab {"tag":"BUTTON","id":"","name":null,"text":"Back to projects","outline":"solid","ariaInvalid":null}
+Tab {"tag":"BUTTON","id":"open-report","name":null,"text":"Project report","outline":"solid","ariaInvalid":null}
+Enter {"tag":"BUTTON","id":"close-report","name":null,"text":"Back to project","outline":"solid","ariaInvalid":null}
+Mobile report: Project report: Keyboard audit
+Enter {"tag":"BUTTON","id":"open-report","name":null,"text":"Project report","outline":"solid","ariaInvalid":null}
+Back to project: Keyboard audit

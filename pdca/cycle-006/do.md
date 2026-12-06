@@ -1,0 +1,2 @@
+# Cycle 006 · DO
+2026-12-06 UTC. Added exact-head push/PR workflow, deterministic build check, JUnit test reports, complete runtime coverage and lint gate. Added EN/FR/AR user and technical guides; inspected the actual Arabic mobile screenshot. Browser test evidence includes PDF, offline, locale, responsive and portable backup checks. Explicit strict download option in CI remains enabled. No release merge or independent-review claim.

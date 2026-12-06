@@ -76,6 +76,7 @@ test('report PDF, frozen dashboard, strict backup round-trip and safe confirmati
       const stream=await download.createReadStream();
       let bytes='';stream.setEncoding('utf8');for await(const chunk of stream)bytes+=chunk;
       assert.equal(bytes,json);
+      console.log('Verified physical download: byte-for-byte match to exported UTF-8 JSON.');
     }
     assert.deepEqual(parseBackup(json),fixture);
     const upload=content=>page.getByLabel('Choose backup file',{exact:true}).setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(content)});

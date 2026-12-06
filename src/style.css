@@ -53,3 +53,4 @@ fieldset{border:1px solid #687f96;min-inline-size:0}
 .skip:focus{clip-path:none;outline:3px solid #9b4600}
 .offline-state{display:block;font-size:.85rem;color:#cde7ff}
 #main-content:focus-visible{outline:3px solid #9b4600;outline-offset:-4px}
+input[type=date]:focus-within{outline:3px solid #9b4600;outline-offset:2px}

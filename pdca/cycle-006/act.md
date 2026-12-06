@@ -1,0 +1,2 @@
+# Cycle 006 · ACT
+2026-12-06 UTC. The clean local and candidate CI paths passed despite differing cloud download capabilities. Per-control keyboard observations exposed native date focus styling; added scoped focus-within outline and retested. Freeze product changes after the exact latest implementation and guides pass CI. Then open final PR, request owner review, link the final exact-head build and stop experiment-specific work. AC-014 must stay PENDING_EXTERNAL.

@@ -24,6 +24,7 @@ jobs:
         run: |
           node --version
           npm --version
+          test "$(npm --version)" = "11.19.1"
           npm ci --ignore-scripts --no-audit --no-fund
           npx --no-install playwright install --with-deps chromium
       - name: Lint, deterministic build and acceptance tests
