@@ -1,0 +1,19 @@
+{
+  "name": "ppms",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.22.3",
+    "npm": "11.19.1"
+  },
+  "scripts": {
+    "test": "node --test",
+    "browser:probe": "node scripts/browser-probe.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@sparticuz/chromium": "158.0.0"
+  }
+}
