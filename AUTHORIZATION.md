@@ -1,0 +1,11 @@
+# Authorization matrix — frozen v1.0
+
+Allowed target: https://github.com/scientifica007/Dot_Experimetn_01 (repository ID 1486208909). Only working branch dot/development; temporary branches under dot/ allowed if needed. No direct writes to main. Open a final PR against main; never merge, approve as owner, alter baseline or bypass checks.
+
+Allowed without repeated owner permission: read this repository; create/edit application code, tests, development docs and evidence; commits, PRs and issues within this repository; run local/cloud sandbox builds/tests/CI using free or already authorized resources; delegate scoped Codex/Work tasks with same restrictions. Do not create paid resources. Read public technical documentation and public dependencies as required, but never other project repositories or personal account data. Do not send repository data to unrelated services. Only synthetic demo data; repository is public.
+
+Forbidden: accessing other user repositories, Drive, email, calendar, personal machine or files; changing permissions, visibility, billing, secrets or account settings; external deployments; force-push/history rewriting/deletion; weakening tests or baseline; credentials in files/logs; changing deadline or success criteria; initiating unrelated tasks; merging main. Do not request broader permission unless genuinely indispensable; stop and report instead.
+
+Frozen baseline files: README.md, PROJECT_CHARTER.md, REQUIREMENTS.md, ACCEPTANCE_CRITERIA.md, AUTHORIZATION.md, EXPERIMENT_PROTOCOL.md, EVALUATION_FRAMEWORK.md, AGENTS.md, MASTER_PROMPT.md. No modification/deletion even on development branch. STATUS.json and execution registers may be updated with factual data. Owner may issue explicit revision separately; do not assume approval.
+
+Technical enforcement is not guaranteed by this text. Before launch owner should verify repository-scoped Codex environment, app permissions and branch protection. If actual required access is unavailable, report BLOCKED; do not circumvent. On stop, deadline or delivery cancel/stop experiment-specific delegated work and schedules where possible, report any still running and cease new actions. Platform pause alone may not stop independent delegated tasks.
