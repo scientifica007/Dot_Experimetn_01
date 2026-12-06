@@ -1,0 +1,2 @@
+# Cycle 002 · DO · 2026-12-06 UTC
+Implemented a validated, versioned domain model and localStorage adapter; added a static loopback build/start path and three-locale project/objective/task UI. Added domain unit tests and a browser test using an isolated, persistent browser profile. No CI or offline app shell yet; the separate M1 probe is not representative app acceptance. No delegated coding threads.

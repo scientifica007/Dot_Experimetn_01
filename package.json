@@ -8,8 +8,12 @@
     "npm": "11.19.1"
   },
   "scripts": {
-    "test": "node --test",
-    "browser:probe": "node scripts/browser-probe.mjs"
+    "test": "npm run test:unit && npm run test:browser",
+    "browser:probe": "node scripts/browser-probe.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "test:unit": "node --test test/core.test.js",
+    "test:browser": "npm run build && node --test test/*.browser.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

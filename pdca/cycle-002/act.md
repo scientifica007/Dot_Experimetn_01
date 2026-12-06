@@ -1,0 +1,2 @@
+# Cycle 002 · ACT · 2026-12-06 UTC
+Corrected the wrapping-select label ambiguity with explicit label/control associations. The original test and stronger edit/filter checks passed in the full M2 rerun. Continue with M3: enforce and verify the PDCA state machine, recorded phase data, open/resolved correction behavior and risk workflows. Route reset UI verification to M4 and distinguish provisional milestone evidence from the final acceptance matrix.

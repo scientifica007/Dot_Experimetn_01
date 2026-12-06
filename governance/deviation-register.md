@@ -6,3 +6,5 @@ Record UTC, requirement/plan, deviation, severity, root cause, corrective action
 - DEV-02 (2026-12-06 UTC): System Chromium launcher lacked the executable and the Playwright CDN returned 403. Attempted browser acquisition from the npm registry via a version-locked test-only binary package.
 
 - DEV-02 retest: Locked npm Chromium package installed and passed the probe in original and clean tool directories. M1 browser feasibility restored; full product verification still pending.
+
+- DEV-03 (2026-12-06 UTC): First M2 E2E timed out on the exact archive filter label; wrapped select label text was ambiguous. Associated visible labels explicitly via for/id. Original E2E with further edit/filter assertions and all unit cases passed (5/5).
