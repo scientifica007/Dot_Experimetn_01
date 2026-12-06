@@ -1,0 +1,2 @@
+# Cycle 005 · DO
+2026-12-06 UTC. Added build content revision, exact app-shell precache, same-origin-only cache scope, old-version cleanup on activation, offline status, skip-to-content link and focus styling. Built real static application and executed functional browser flows against it, including with network disabled. Captured synthetic Arabic screenshots and machine-readable accessibility evidence.

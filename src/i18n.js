@@ -72,6 +72,10 @@ const rows = {
   returnProject:['Back to project','Retour au projet','العودة إلى المشروع'],
   generatedAt:['Generated at (UTC)','Généré à (UTC)','تاريخ الإنشاء (UTC)'],
   projectCount:['Active projects','Projets actifs','المشاريع النشطة'],
+  offlineReady:['Offline ready','Disponible hors ligne','جاهز للعمل دون اتصال'],
+  offlinePreparing:['Preparing offline use…','Préparation du mode hors ligne…','جارٍ تجهيز العمل دون اتصال…'],
+  offlineUnavailable:['Offline cache unavailable','Cache hors ligne indisponible','التخزين للعمل دون اتصال غير متاح'],
+  skip:['Skip to content','Aller au contenu','انتقل إلى المحتوى'],
   brand:['PDCA Project Management','Gestion de projets PDCA','إدارة المشاريع بمنهجية PDCA'],
   descriptor:['Local workspace • PPMS 1.0.0','Espace local • PPMS 1.0.0','مساحة عمل محلية • PPMS 1.0.0'],
   projects:['Projects','Projets','المشاريع'],
@@ -133,6 +137,7 @@ const rows = {
   backupLimit:['The data exceeds the size limit.','Les données dépassent la taille autorisée.','تتجاوز البيانات الحجم المسموح.'],
   recordLimit:['The collection exceeds the allowed size.','La collection dépasse la taille autorisée.','تتجاوز المجموعة الحجم المسموح.']
 };
+export const translationKeys=()=>Object.keys(rows);
 export const LOCALES=['en','fr','ar'];
 export const LANGUAGE_KEY='ppms.language.v1';
 export function translate(locale,key) {

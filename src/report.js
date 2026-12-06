@@ -5,7 +5,7 @@ export function reportView(data,project,at,api){
   const {node,text,t,action,percent,numeric,close}=api;
   const p=project.id;
   const rows=key=>data[key].filter(x=>x.projectId===p);
-  const field=(key,value)=>node('p',{},[text('strong',t(key)+': '),text('bdi',value)]);
+  const field=(key,value)=>node('p',{},[text('strong',t(key)+': '),text('bdi',value,{dir:['generatedAt','startDate','endDate','dueDate','recordedAt','deadline'].includes(key)?'ltr':'auto'})]);
   const section=(key,items)=>node('section',{},[text('h3',t(key)),items.length?items:text('p',t('empty'))]);
   const card=children=>node('article',{class:'print-card'},children);
   const ref=(items,id,property)=>items.find(x=>x.id===id)?.[property]??id;

@@ -49,3 +49,7 @@ fieldset{border:1px solid #687f96;min-inline-size:0}
   h2,h3,h4{break-after:avoid}
   p{widows:2;orphans:2}
 }
+.skip{position:absolute;inset-inline-start:1rem;inset-block-start:.5rem;z-index:2;clip-path:inset(100%);padding:.4rem .7rem;background:white;color:#163f62}
+.skip:focus{clip-path:none;outline:3px solid #9b4600}
+.offline-state{display:block;font-size:.85rem;color:#cde7ff}
+#main-content:focus-visible{outline:3px solid #9b4600;outline-offset:-4px}

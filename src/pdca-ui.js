@@ -70,7 +70,7 @@ export function pdcaView(data,project,api,openOnly){
     const phaseError='phase-error-'+id;
     return node('article',{class:'card','data-cycle':cycle.number},[
       text('h4',t('cycle')+' '+cycle.number+' · '+t(phase),{id:cycleTitleId,tabindex:-1}),
-      text('p',cycle.startDate+' – '+cycle.endDate),
+      node('p',{},[text('bdi',cycle.startDate+' – '+cycle.endDate,{dir:'ltr'})]),
       text('p',cycle.status==='active'?t('active'):t(cycle.successful?'successful':'unresolved')),
       item('plan',cycle.plan),
       item('objectiveIds',valuesFor('objectives','metric').filter(([id])=>cycle.objectiveIds.includes(id)).map(([,v])=>v).join(' · ')),

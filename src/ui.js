@@ -1,11 +1,12 @@
 import {openStore,saveRecord,objectiveProgress,taskProgress,portfolio,searchRows,PROJECT_STATES,TASK_STATES,DIRECTIONS} from './core.js';
+import {enableOffline} from './offline.js';
 import {backupView} from './backup-ui.js';
 import {reportView} from './report.js';
 import {pdcaView} from './pdca-ui.js';
 import {LOCALES,LANGUAGE_KEY,translate} from './i18n.js';
 
 const root=document.querySelector('#app');
-let language='en', store, projectId=null, editing=null, query='', scope='all', taskState='all', archiveFilter='active', notice='', fault='', restoreFocus='', openRisks=false, reportAt=null, backupMode=null;
+let language='en', store, projectId=null, editing=null, query='', scope='all', taskState='all', archiveFilter='active', notice='', fault='', restoreFocus='', openRisks=false, reportAt=null, backupMode=null, offlineKey='offlinePreparing';
 try {const previous=localStorage.getItem(LANGUAGE_KEY);if(LOCALES.includes(previous))language=previous;}catch{}
 try {store=openStore(localStorage);}catch(e){fault=e.code??'storageRead';}
 
@@ -24,6 +25,8 @@ const action=(key,handler,attrs={})=>text('button',t(key),{type:'button',onclick
 const empty=()=>text('p',t('empty'));
 const numeric=value=>value===null?t('na'):new Intl.NumberFormat(language,{maximumFractionDigits:1}).format(value);
 const percent=value=>value===null?t('na'):new Intl.NumberFormat(language,{style:'percent',maximumFractionDigits:1}).format(value/100);
+const dateRange=(start,end)=>text('bdi',start+' – '+end,{dir:'ltr'});
+const dates=(project)=>node('p',{},[t(project.archived?'archived':project.status)+' · ',dateRange(project.startDate,project.endDate)]);
 const today=()=>new Date().toISOString().slice(0,10);
 const labels={en:'English',fr:'Français',ar:'العربية'};
 function selectControl(attrs,options,value){
@@ -49,15 +52,17 @@ function render(focusId=''){
   document.documentElement.lang=language;
   document.documentElement.dir=language==='ar'?'rtl':'ltr';
   document.title=t('brand')+' · PPMS';
-  const main=node('main',{class:'wrap'+(reportAt?' report-mode':'')},[
+  const main=node('main',{id:'main-content',tabindex:-1,class:'wrap'+(reportAt?' report-mode':'')},[
     text('h2',project?.title??t('projects'),{id:'page-heading',tabindex:-1,dir:'auto',class:'no-print'}),
     text('p',fault?t(fault):notice,{class:fault?'notice error no-print':'notice no-print',role:fault?'alert':'status'}),
     !data?null:editing?editor(data):reportAt&&project?reportView(data,project,reportAt,{node,text,t,action,percent,numeric,close:()=>{
       reportAt=null;render('open-report');
     }}):project?projectView(data,project):portfolioView(data)
   ]);
-  root.replaceChildren(node('header',{},[node('div',{class:'wrap bar'},[
-    node('div',{},[text('h1',t('brand')),text('small',t('descriptor'))]),
+  root.replaceChildren(text('a',t('skip'),{class:'skip no-print',href:'#main-content',onclick:event=>{
+    event.preventDefault();document.getElementById('main-content').focus();
+  }}),node('header',{},[node('div',{class:'wrap bar'},[
+    node('div',{},[text('h1',t('brand')),text('small',t('descriptor')),text('span',t(offlineKey),{id:'offline-state',role:'status',class:'offline-state'})]),
     labelled('language',selectControl({id:'language',onchange:event=>{
       const value=event.target.value;
       try{localStorage.setItem(LANGUAGE_KEY,value);language=value;notice='';}
@@ -88,7 +93,7 @@ function filters(data,project=null){
   return searchFilter;
 }
 function stats(label,value){
-  return node('div',{class:'summary'},[text('h3',t(label)),text('p',percent(value.percent)+' ('+numeric(value.done)+' / '+numeric(value.total)+')')]);
+  return node('div',{class:'summary'},[text('h3',t(label)),node('p',{},[percent(value.percent)+' ',text('bdi','('+numeric(value.done)+' / '+numeric(value.total)+')',{dir:'ltr'})])]);
 }
 function portfolioView(data){
   const p=portfolio(data);
@@ -113,7 +118,7 @@ function projectCard(data,p){
   const details=taskProgress(data.tasks.filter(x=>x.projectId===p.id));
   return node('article',{class:'card','data-project':p.id},[
     text('h3',p.title,{dir:'auto'}),text('p',p.description,{dir:'auto'}),
-    text('p',t(p.archived?'archived':p.status)+' · '+p.startDate+' – '+p.endDate),
+    dates(p),
     text('p',t('completion')+': '+percent(details.percent)+' ('+numeric(details.done)+' / '+numeric(details.total)+')'),
     node('div',{class:'actions'},[
       action('open',()=>switchView(p.id)),
@@ -138,7 +143,7 @@ function projectView(data,p){
   const objectives=data.objectives.filter(x=>x.projectId===p.id);
   return [
     node('div',{class:'actions'},[action('back',()=>switchView(null)),action('report',()=>{reportAt=new Date().toISOString();render('close-report');},{id:'open-report'}),action('edit',()=>changeEditor('projects',p,null,'edit-'+p.id),{id:'edit-'+p.id}),action(p.archived?'restore':'archive',()=>persist(data,'projects',{...p,archived:!p.archived},'page-heading'))]),
-    text('p',p.description,{dir:'auto'}),text('p',t(p.archived?'archived':p.status)+' · '+p.startDate+' – '+p.endDate),
+    text('p',p.description,{dir:'auto'}),dates(p),
     stats('completion',taskProgress(own)),
     node('section',{},[text('h3',t('objectives')),action('newObjective',()=>changeEditor('objectives',null,null,'new-objective'),{class:'primary',id:'new-objective'}),
       node('div',{class:'cards'},objectives.length?objectives.map(o=>node('article',{class:'card','data-objective':o.id},[
@@ -208,3 +213,8 @@ function persist(data,key,input,id){
   render(id);
 }
 render();
+void enableOffline(navigator.serviceWorker,key=>{
+  offlineKey=key;
+  const status=document.getElementById('offline-state');
+  if(status)status.textContent=t(key);
+});
