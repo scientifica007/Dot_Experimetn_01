@@ -35,15 +35,15 @@ const nullableId = value => value === null || validId(value);
 const ids = v => Array.isArray(v) && v.every(validId) && new Set(v).size === v.length;
 const time = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString() === v;
 const score = v => Number.isInteger(v) && v >= 1 && v <= 5;
-const phases = ['plan','do','check','act'];
+export const PHASES = ['plan','do','check','act'];
 const schemas = {
   projects: {title:word(),description:word(4000,false),startDate:validDate,endDate:validDate,status:choice(PROJECT_STATES),archived:v=>typeof v==='boolean'},
   objectives: {projectId:validId,metric:word(),unit:word(80),baseline:finite,target:finite,actual:v=>v===null||finite(v),direction:choice(DIRECTIONS),dueDate:validDate},
   tasks: {projectId:validId,parentId:nullableId,description:word(4000),responsible:word(),dueDate:validDate,status:choice(TASK_STATES)},
-  cycles: {projectId:validId,number:v=>Number.isInteger(v)&&v>0,startDate:validDate,endDate:validDate,phase:choice(phases),status:choice(['active','completed']),successful:v=>v===null||typeof v==='boolean',plan:word(4000),objectiveIds:ids,taskIds:ids},
+  cycles: {projectId:validId,number:v=>Number.isInteger(v)&&v>0,startDate:validDate,endDate:validDate,phase:choice(PHASES),status:choice(['active','completed']),successful:v=>v===null||typeof v==='boolean',plan:word(4000),objectiveIds:ids,taskIds:ids,actNotes:word(4000,false),completedAt:v=>v===null||time(v)},
   activities: {cycleId:validId,taskId:validId,description:word(4000),outcome:word(4000),recordedAt:time},
   checks: {cycleId:validId,indicator:word(),expected:word(4000),actual:word(4000),result:choice(['pass','fail']),evidence:word(4000)},
-  corrections: {cycleId:validId,checkId:validId,deviation:word(4000),action:word(4000),responsible:word(),deadline:validDate,status:choice(['open','resolved'])},
+  corrections: {cycleId:validId,checkId:validId,deviation:word(4000),action:word(4000),responsible:word(),deadline:validDate,status:choice(['open','resolved']),resolvedAt:v=>v===null||time(v)},
   risks: {projectId:validId,description:word(4000),probability:score,impact:score,mitigation:word(4000),responsible:word(),status:choice(['open','closed'])}
 };
 
@@ -100,6 +100,7 @@ export function validateData(data) {
       if (key==='corrections') {
         const check = ref('checks',r.checkId,'checkId');
         requireCondition(check.cycleId===r.cycleId && check.result==='fail','orphan','checkId');
+        requireCondition((r.resolvedAt!==null)===(r.status==='resolved'),'invalidField','resolvedAt');
       }
     }
   }
@@ -118,10 +119,11 @@ export function validateData(data) {
     if (c.phase==='act') requireCondition(checks.length,'checkRequired','phase');
     if (c.status==='completed') {
       requireCondition(c.phase==='act','phaseOrder','phase');
+      requireCondition(c.actNotes.trim() && c.completedAt,'actRequired','actNotes');
       const failed=checks.filter(x=>x.result==='fail');
       requireCondition(failed.every(x=>corrections.some(a=>a.checkId===x.id)),'correctionRequired','phase');
       requireCondition(c.successful===!corrections.some(x=>x.status==='open'),'invalidField','successful');
-    } else requireCondition(c.successful===null,'invalidField','successful');
+    } else requireCondition(c.successful===null && c.completedAt===null,'invalidField','successful');
     if (!cyclesByProject.has(c.projectId)) cyclesByProject.set(c.projectId,[]);
     cyclesByProject.get(c.projectId).push(c);
   }

@@ -1,8 +1,9 @@
 import {openStore,saveRecord,objectiveProgress,taskProgress,portfolio,searchRows,PROJECT_STATES,TASK_STATES,DIRECTIONS} from './core.js';
+import {pdcaView} from './pdca-ui.js';
 import {LOCALES,LANGUAGE_KEY,translate} from './i18n.js';
 
 const root=document.querySelector('#app');
-let language='en', store, projectId=null, editing=null, query='', scope='all', taskState='all', archiveFilter='active', notice='', fault='', restoreFocus='';
+let language='en', store, projectId=null, editing=null, query='', scope='all', taskState='all', archiveFilter='active', notice='', fault='', restoreFocus='', openRisks=false;
 try {const previous=localStorage.getItem(LANGUAGE_KEY);if(LOCALES.includes(previous))language=previous;}catch{}
 try {store=openStore(localStorage);}catch(e){fault=e.code??'storageRead';}
 
@@ -35,7 +36,7 @@ function labelled(name,control){
   return node('div',{class:'labelled'},[text('label',t(name),{for:id}),control]);
 }
 function switchView(id){
-  projectId=id;editing=null;query='';scope='all';taskState='all';notice='';render('page-heading');
+  projectId=id;openRisks=false;editing=null;query='';scope='all';taskState='all';notice='';render('page-heading');
 }
 function changeEditor(key,record,parent=null,trigger=''){
   editing={key,record,parent};restoreFocus=trigger;notice='';render('edit-heading');
@@ -138,7 +139,10 @@ function projectView(data,p){
         action('edit',()=>changeEditor('objectives',o,null,'edit-'+o.id),{id:'edit-'+o.id})
       ])):[empty()])]),
     node('section',{},[text('h3',t('tasks')),action('newTask',()=>changeEditor('tasks',null,null,'new-task'),{class:'primary',id:'new-task'}),filters(data,p),
-      node('div',{class:'cards',id:'task-results'},tasks.length?tasks.map(x=>taskCard(x)): [empty()])])
+      node('div',{class:'cards',id:'task-results'},tasks.length?tasks.map(x=>taskCard(x)): [empty()])]),
+    ...pdcaView(data,p,{node,text,t,action,selectControl,onCommit:(next,focus)=>{
+      store.commit(next);notice=t('saved');render(focus);
+    },onOpenFilter:value=>{openRisks=value;render('open-risks');}},openRisks)
   ];
 }
 

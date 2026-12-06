@@ -70,3 +70,38 @@ test('persistence over adapter reopen; failed save/reset never pretend success',
   map.set(STORAGE_KEY,'not JSON');
   throws(()=>openStore(adapter),'storageRead');
 });
+
+test('PDCA phase order, failure disposition, next cycle and risk score',async()=>{
+  const {newCycle,advanceCycle,recordStage,finishCycle,resolveCorrection,riskScore}=await import('../src/pdca.js');
+  const p={startDate:'2026-12-07',endDate:'2026-12-10',plan:'Pilot',objectiveIds:['o1'],taskIds:['t1']};
+  const time='2026-12-10T15:00:00.000Z';
+  let d=newCycle(fixture(),'a',p,'c1');
+  throws(()=>advanceCycle(d,'c1','check'),'phaseOrder');
+  throws(()=>newCycle(d,'a',p,'c2'),'cycleSequence');
+  d=advanceCycle(d,'c1','do');
+  throws(()=>advanceCycle(d,'c1','check'),'activityRequired');
+  throws(()=>recordStage(d,'activities','c1',{taskId:'t2',description:'Pilot',outcome:'Done'},'a1',time),'orphan','taskId');
+  d=recordStage(d,'activities','c1',{taskId:'t1',description:'Pilot',outcome:'Done'},'a1',time);
+  assert.equal(d.activities[0].recordedAt,time);
+  d=advanceCycle(d,'c1','check');
+  throws(()=>advanceCycle(d,'c1','act'),'checkRequired');
+  d=recordStage(d,'checks','c1',{indicator:'Quality',expected:'10',actual:'7',result:'fail',evidence:'Reviewed t1'},'ch1');
+  d=advanceCycle(d,'c1','act');
+  throws(()=>finishCycle(d,'c1','Checklist',time),'correctionRequired');
+  d=recordStage(d,'corrections','c1',{checkId:'ch1',deviation:'3 short',action:'Review',responsible:'Team',deadline:'2026-12-11'},'cf1');
+  throws(()=>finishCycle(d,'c1',' ',time),'actRequired');
+  d=finishCycle(d,'c1','Documented disposition',time);
+  assert.equal(d.cycles[0].successful,false);
+  d=newCycle(d,'a',{...p,startDate:'2026-12-10',endDate:'2026-12-15'},'c2');
+  assert.deepEqual(d.cycles.map(x=>x.number),[1,2]);
+  d=resolveCorrection(d,'cf1','2026-12-11T15:00:00.000Z');
+  assert.equal(d.cycles[0].successful,true);
+  assert.equal(d.cycles[0].completedAt,time);
+  assert.equal(d.checks[0].result,'fail');
+  assert.equal(d.corrections[0].status,'resolved');
+  assert.deepEqual(parseBackup(serialize(d)),d);
+  const risk={projectId:'a',description:'Variation',probability:3,impact:4,mitigation:'Sample batch',responsible:'A',status:'open'};
+  d=saveRecord(d,'risks',risk,'r1');
+  assert.equal(riskScore(d.risks[0]),12);
+  throws(()=>saveRecord(d,'risks',{...risk,probability:6},'r1'),'invalidField','probability');
+});

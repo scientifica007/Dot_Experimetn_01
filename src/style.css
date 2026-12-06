@@ -29,3 +29,11 @@ form .field{display:grid;gap:.25rem;margin-block-end:.7rem}
 bdi{unicode-bidi:isolate}
 
 .labelled{display:grid;gap:.2rem}
+h4{font-size:1rem;margin:.3em 0 .55em;overflow-wrap:anywhere}
+summary{display:list-item;width:fit-content;color:#163f62;cursor:pointer;font-weight:650;margin-block:.6rem}
+summary:focus-visible{outline:3px solid #9b4600}
+fieldset{border:1px solid #687f96;min-inline-size:0}
+.checks{display:grid;gap:.3rem;margin-block:.35rem}
+.checks>div{display:flex;align-items:start;gap:.4rem}
+.checks:has(>input){display:flex}
+[data-activity],[data-check],[data-correction]{border-inline-start:.18rem solid #7896b3;padding-inline-start:.6rem;margin-block:.7rem}
