@@ -1,0 +1,2 @@
+# Cycle 004 · PLAN · M4 dashboard, reporting, backup
+2026-12-06 UTC. Baseline: M3 checkpoint a0434b955bc96e5cbf21b961370bf77e3309354f. Cover R10–R13/R19. Check frozen dashboard fixtures, generated print PDF, all-entity UTF-8 JSON round-trip with stable IDs, explicit cancel/replace/reset, unchanged state on invalid input and failed storage, and literal rendering of harmless markup-shaped text. Do not require external resources. Exit with an operational export path and documented transport limitations in the cloud harness.

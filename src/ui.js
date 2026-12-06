@@ -1,9 +1,11 @@
 import {openStore,saveRecord,objectiveProgress,taskProgress,portfolio,searchRows,PROJECT_STATES,TASK_STATES,DIRECTIONS} from './core.js';
+import {backupView} from './backup-ui.js';
+import {reportView} from './report.js';
 import {pdcaView} from './pdca-ui.js';
 import {LOCALES,LANGUAGE_KEY,translate} from './i18n.js';
 
 const root=document.querySelector('#app');
-let language='en', store, projectId=null, editing=null, query='', scope='all', taskState='all', archiveFilter='active', notice='', fault='', restoreFocus='', openRisks=false;
+let language='en', store, projectId=null, editing=null, query='', scope='all', taskState='all', archiveFilter='active', notice='', fault='', restoreFocus='', openRisks=false, reportAt=null, backupMode=null;
 try {const previous=localStorage.getItem(LANGUAGE_KEY);if(LOCALES.includes(previous))language=previous;}catch{}
 try {store=openStore(localStorage);}catch(e){fault=e.code??'storageRead';}
 
@@ -36,7 +38,7 @@ function labelled(name,control){
   return node('div',{class:'labelled'},[text('label',t(name),{for:id}),control]);
 }
 function switchView(id){
-  projectId=id;openRisks=false;editing=null;query='';scope='all';taskState='all';notice='';render('page-heading');
+  projectId=id;reportAt=null;backupMode=null;openRisks=false;editing=null;query='';scope='all';taskState='all';notice='';render('page-heading');
 }
 function changeEditor(key,record,parent=null,trigger=''){
   editing={key,record,parent};restoreFocus=trigger;notice='';render('edit-heading');
@@ -47,10 +49,12 @@ function render(focusId=''){
   document.documentElement.lang=language;
   document.documentElement.dir=language==='ar'?'rtl':'ltr';
   document.title=t('brand')+' · PPMS';
-  const main=node('main',{class:'wrap'},[
-    text('h2',project?.title??t('projects'),{id:'page-heading',tabindex:-1,dir:'auto'}),
-    text('p',fault?t(fault):notice,{class:fault?'notice error':'notice',role:fault?'alert':'status'}),
-    !data?null:editing?editor(data):project?projectView(data,project):portfolioView(data)
+  const main=node('main',{class:'wrap'+(reportAt?' report-mode':'')},[
+    text('h2',project?.title??t('projects'),{id:'page-heading',tabindex:-1,dir:'auto',class:'no-print'}),
+    text('p',fault?t(fault):notice,{class:fault?'notice error no-print':'notice no-print',role:fault?'alert':'status'}),
+    !data?null:editing?editor(data):reportAt&&project?reportView(data,project,reportAt,{node,text,t,action,percent,numeric,close:()=>{
+      reportAt=null;render('open-report');
+    }}):project?projectView(data,project):portfolioView(data)
   ]);
   root.replaceChildren(node('header',{},[node('div',{class:'wrap bar'},[
     node('div',{},[text('h1',t('brand')),text('small',t('descriptor'))]),
@@ -94,10 +98,15 @@ function portfolioView(data){
   const visibleTasks=searchRows(tasks,query,['description','responsible']);
   return [
     node('div',{class:'actions'},[action('newProject',()=>changeEditor('projects',null,null,'new-project'),{id:'new-project',class:'primary'})]),
-    node('section',{},[text('h3',t('portfolio')+': '+numeric(p.projects)),stats('completion',p)]),
+    node('section',{},[text('h3',t('projectCount')+': '+numeric(p.projects)),stats('completion',p)]),
     filters(data),
     node('section',{id:'project-results'},[text('h3',t('projects')),node('div',{class:'cards'},visibleProjects.length?visibleProjects.map(x=>projectCard(data,x)): [empty()])]),
-    node('section',{id:'task-results'},[text('h3',t('tasks')),node('div',{class:'cards'},visibleTasks.length?visibleTasks.map(x=>taskCard(x,data.projects.find(p=>p.id===x.projectId)?.title)): [empty()])])
+    node('section',{id:'task-results'},[text('h3',t('tasks')),node('div',{class:'cards'},visibleTasks.length?visibleTasks.map(x=>taskCard(x,data.projects.find(p=>p.id===x.projectId)?.title)): [empty()])]),
+    backupView(data,backupMode,{node,text,t,action,labelled,numeric,commit:x=>store.commit(x),reset:()=>store.reset(),setMode:(mode,focus)=>{
+      backupMode=mode;notice='';render(focus);
+    },announce:(key,focus)=>{
+      backupMode=null;query='';scope='all';taskState='all';archiveFilter='active';notice=t(key);render(focus);
+    }})
   ];
 }
 function projectCard(data,p){
@@ -128,7 +137,7 @@ function projectView(data,p){
   const tasks=searchRows(own.filter(x=>taskState==='all'||x.status===taskState),query,['description','responsible']);
   const objectives=data.objectives.filter(x=>x.projectId===p.id);
   return [
-    node('div',{class:'actions'},[action('back',()=>switchView(null)),action('edit',()=>changeEditor('projects',p,null,'edit-'+p.id),{id:'edit-'+p.id}),action(p.archived?'restore':'archive',()=>persist(data,'projects',{...p,archived:!p.archived},'page-heading'))]),
+    node('div',{class:'actions'},[action('back',()=>switchView(null)),action('report',()=>{reportAt=new Date().toISOString();render('close-report');},{id:'open-report'}),action('edit',()=>changeEditor('projects',p,null,'edit-'+p.id),{id:'edit-'+p.id}),action(p.archived?'restore':'archive',()=>persist(data,'projects',{...p,archived:!p.archived},'page-heading'))]),
     text('p',p.description,{dir:'auto'}),text('p',t(p.archived?'archived':p.status)+' · '+p.startDate+' – '+p.endDate),
     stats('completion',taskProgress(own)),
     node('section',{},[text('h3',t('objectives')),action('newObjective',()=>changeEditor('objectives',null,null,'new-objective'),{class:'primary',id:'new-objective'}),

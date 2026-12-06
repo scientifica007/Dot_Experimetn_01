@@ -8,3 +8,5 @@ Record UTC, requirement/plan, deviation, severity, root cause, corrective action
 - DEV-02 retest: Locked npm Chromium package installed and passed the probe in original and clean tool directories. M1 browser feasibility restored; full product verification still pending.
 
 - DEV-03 (2026-12-06 UTC): First M2 E2E timed out on the exact archive filter label; wrapped select label text was ambiguous. Associated visible labels explicitly via for/id. Original E2E with further edit/filter assertions and all unit cases passed (5/5).
+
+- DEV-04 (2026-12-06 UTC): Cloud Chromium canceled client file saves after signaling the download event, including independent HTTP and data-URL cases. Added and verified an actual copyable UTF-8 JSON export route, not a mocked application value. Full release CI must also check physical download bytes.

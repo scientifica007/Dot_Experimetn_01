@@ -37,3 +37,15 @@ fieldset{border:1px solid #687f96;min-inline-size:0}
 .checks>div{display:flex;align-items:start;gap:.4rem}
 .checks:has(>input){display:flex}
 [data-activity],[data-check],[data-correction]{border-inline-start:.18rem solid #7896b3;padding-inline-start:.6rem;margin-block:.7rem}
+.print-card{margin-block:.6rem;border-inline-start:.2rem solid #526c86;padding-inline-start:.8rem}
+#project-report{background:white;color:#162840;padding:clamp(.7rem,3vw,1.7rem);margin-block:1rem;overflow-wrap:anywhere}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000}
+  body:has(.report-mode) header,.report-mode .no-print{display:none!important}
+  .report-mode.wrap,#project-report{margin:0;padding:0;max-width:none}
+  #project-report{color:#000}
+  .print-card{border-color:#666}
+  h2,h3,h4{break-after:avoid}
+  p{widows:2;orphans:2}
+}
