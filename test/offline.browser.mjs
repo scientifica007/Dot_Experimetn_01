@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {test} from 'node:test';
 import {chromium} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import binary from '@sparticuz/chromium';
+import {browserOptions,startCoverage,stopCoverage} from './support/browser.js';
 import {LOCALES,translate,translationKeys} from '../src/i18n.js';
 
 const labels={
@@ -18,16 +18,17 @@ const labels={
 test('production shell reloads offline, locale inventory, responsive RTL, keyboard and accessibility',{timeout:90000},async()=>{
   const server=spawn(process.execPath,['scripts/serve.mjs'],{env:{...process.env,PORT:'0'},stdio:['ignore','pipe','inherit']});
   const closed=once(server,'exit');
-  let browser;
+  let browser,page;
   const evidence={locales:[],axe:[],keyboard:[],network:[]};
   const output=process.env.PPMS_BROWSER_EVIDENCE;
   try{
     if(output)await mkdir(output,{recursive:true});
     const [raw]=await Promise.race([once(server.stdout,'data'),closed.then(()=>{throw Error('Server stopped');})]);
     const origin=String(raw).match(/http:\/\/127\.0\.0\.1:\d+\//)[0];
-    browser=await chromium.launch({executablePath:await binary.executablePath()});
+    browser=await chromium.launch(await browserOptions());
     const context=await browser.newContext({viewport:{width:360,height:800}});
-    const page=await context.newPage();
+    page=await context.newPage();
+    await startCoverage(page);
     page.setDefaultTimeout(8000);
     const seen=[];
     const pageErrors=[];
@@ -144,6 +145,7 @@ test('production shell reloads offline, locale inventory, responsive RTL, keyboa
     console.log(JSON.stringify({localeChecks:evidence.locales,axe:evidence.axe,offlineExternalRequests:0,keyboard:evidence.keyboard},null,2));
   }finally{
     if(output)await writeFile(join(output,'offline-accessibility.json'),JSON.stringify(evidence,null,2)+'\n');
+    await stopCoverage(page);
     await browser?.close();server.kill();await closed;
   }
 });

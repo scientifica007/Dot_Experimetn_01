@@ -17,7 +17,7 @@ export function pdcaView(data,project,api,openOnly){
       form.querySelectorAll('.field-error,[role=alert]').forEach(e=>e.textContent='');
       try{
         const input={};
-        for(const [key,type='text',options,initial] of fields){
+        for(const [key,type='text'] of fields){
           const raw=type==='multiple'?values.getAll(key):String(values.get(key)??'').trim();
           if(raw===''||Array.isArray(raw)&&!raw.length)throw new DataError('invalidField',key);
           input[key]=type==='number'?Number(raw):raw;

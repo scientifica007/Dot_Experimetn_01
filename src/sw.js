@@ -1,8 +1,9 @@
-// The build substitutes the exact content hash and same-origin app-shell files.
+// The build generates an immutable cache revision and exact shell manifest.
+importScripts("./revision.js");
 const scope = self.registration.scope;
 const family = 'ppms-shell:' + scope + ':';
-const version = family + '__PPMS_REVISION__';
-const paths = /*__PPMS_FILES__*/[];
+const version = family + self.PPMS_REVISION;
+const paths = self.PPMS_FILES;
 const assets = new Set(paths.map(path => new URL(path, scope).href));
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache => cache.addAll([...assets].map(url => new Request(url,{cache:'reload'})))));

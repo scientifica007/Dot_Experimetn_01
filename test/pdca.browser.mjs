@@ -3,18 +3,19 @@ import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {test} from 'node:test';
 import {chromium} from '@playwright/test';
-import binary from '@sparticuz/chromium';
+import {browserOptions,startCoverage,stopCoverage} from './support/browser.js';
 import {emptyData,saveRecord,serialize,STORAGE_KEY} from '../src/core.js';
 
 test('browser verifies PDCA order, correction disposition, follow-up and risk filter',{timeout:45000},async()=>{
   const server=spawn(process.execPath,['scripts/serve.mjs'],{env:{...process.env,PORT:'0'},stdio:['ignore','pipe','inherit']});
   const closed=once(server,'exit');
-  let browser;
+  let browser,page;
   try{
     const [raw]=await Promise.race([once(server.stdout,'data'),closed.then(()=>{throw Error('Server stopped');})]);
     const origin=String(raw).match(/http:\/\/127\.0\.0\.1:\d+\//)[0];
-    browser=await chromium.launch({args:binary.args,executablePath:await binary.executablePath()});
-    const page=await browser.newPage();
+    browser=await chromium.launch(await browserOptions());
+    page=await browser.newPage();
+    await startCoverage(page);
     page.setDefaultTimeout(7000);
     let data=saveRecord(emptyData(),'projects',{title:'Reference',description:'Fixture',startDate:'2026-12-06',endDate:'2027-01-01',status:'active',archived:false},'p');
     data=saveRecord(data,'objectives',{projectId:'p',metric:'Quality',unit:'%',baseline:10,target:30,actual:20,direction:'increase',dueDate:'2026-12-20'},'o');
@@ -99,6 +100,7 @@ test('browser verifies PDCA order, correction disposition, follow-up and risk fi
     await page.getByRole('checkbox',{name:'Only open risks'}).check();
     assert.equal(await risk.count(),0);
   }finally{
+    await stopCoverage(page);
     await browser?.close();server.kill();await closed;
   }
 });

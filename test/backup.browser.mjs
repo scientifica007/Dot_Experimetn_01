@@ -3,7 +3,7 @@ import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {test} from 'node:test';
 import {chromium} from '@playwright/test';
-import binary from '@sparticuz/chromium';
+import {browserOptions,startCoverage,stopCoverage} from './support/browser.js';
 import {emptyData,saveRecord,parseBackup,serialize,STORAGE_KEY} from '../src/core.js';
 import {newCycle,advanceCycle,recordStage,finishCycle} from '../src/pdca.js';
 
@@ -30,12 +30,13 @@ function reportFixture(){
 test('report PDF, frozen dashboard, strict backup round-trip and safe confirmation',{timeout:45000},async()=>{
   const server=spawn(process.execPath,['scripts/serve.mjs'],{env:{...process.env,PORT:'0'},stdio:['ignore','pipe','inherit']});
   const closed=once(server,'exit');
-  let browser;
+  let browser,page;
   try{
     const [raw]=await Promise.race([once(server.stdout,'data'),closed.then(()=>{throw Error('Server stopped');})]);
     const origin=String(raw).match(/http:\/\/127\.0\.0\.1:\d+\//)[0];
-    browser=await chromium.launch({args:[],executablePath:await binary.executablePath()});
-    const page=await browser.newPage({acceptDownloads:true});
+    browser=await chromium.launch(await browserOptions());
+    page=await browser.newPage({acceptDownloads:true});
+    await startCoverage(page);
     page.setDefaultTimeout(7000);
     const fixture=reportFixture(), seeded=serialize(fixture);
     const click=name=>page.getByRole('button',{name,exact:true}).click();
@@ -57,6 +58,8 @@ test('report PDF, frozen dashboard, strict backup round-trip and safe confirmati
     assert.equal(await page.locator('header').isVisible(),false);
     const pdf=await page.pdf({format:'A4'});
     assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
+    await stopCoverage(page);
+    await startCoverage(page);
     await page.emulateMedia({media:'screen'});
     await click('Back to project');
     await click('Back to projects');
@@ -111,6 +114,7 @@ test('report PDF, frozen dashboard, strict backup round-trip and safe confirmati
     assert.deepEqual(parseBackup(await stored()),fixture);
     assert.match(await page.locator('.summary').first().innerText(),/50% \(2 \/ 4\)/);
   }finally{
+    await stopCoverage(page);
     await browser?.close();server.kill();await closed;
   }
 });

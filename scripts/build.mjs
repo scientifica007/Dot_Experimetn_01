@@ -10,10 +10,9 @@ for(const name of names){
   hash.update(name+'\0');
   hash.update(await readFile(join(src.pathname,name)));
   hash.update('\0');
-  if(name!=='sw.js')await cp(join(src.pathname,name),join(dist.pathname,name));
+  await cp(join(src.pathname,name),join(dist.pathname,name));
 }
 const revision=hash.digest('hex');
 const paths=['./',...names.filter(name=>name!=='sw.js').map(name=>'./'+name)];
-const worker=(await readFile(new URL('sw.js',src),'utf8')).replace('__PPMS_REVISION__',revision).replace('/*__PPMS_FILES__*/[]',JSON.stringify(paths));
-await writeFile(new URL('sw.js',dist),worker);
+await writeFile(new URL('revision.js',dist), 'self.PPMS_REVISION = '+JSON.stringify(revision)+';\nself.PPMS_FILES = '+JSON.stringify(paths)+';\n');
 console.log('PPMS shell revision '+revision);

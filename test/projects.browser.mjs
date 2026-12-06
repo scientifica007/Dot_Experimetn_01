@@ -6,20 +6,21 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
 import {chromium} from '@playwright/test';
-import binary from '@sparticuz/chromium';
+import {browserOptions,startCoverage,stopCoverage} from './support/browser.js';
 
 test('create, edit, archive, filter and reopen projects, objectives, tasks and subtasks',{timeout:90000},async()=>{
   const server=spawn(process.execPath,['scripts/serve.mjs'],{env:{...process.env,PORT:'0'},stdio:['ignore','pipe','inherit']});
   const closed=once(server,'exit');
   const profile=await mkdtemp(join(tmpdir(),'ppms-profile-'));
-  let context;
+  let context, page;
   try {
     const result=await Promise.race([once(server.stdout,'data'),closed.then(()=>{throw Error('Server stopped');})]);
     const origin=String(result[0]).match(/http:\/\/127\.0\.0\.1:\d+\//)[0];
-    const options={args:binary.args,executablePath:await binary.executablePath(),viewport:{width:1366,height:768}};
+    const options=await browserOptions({viewport:{width:1366,height:768}});
     context=await chromium.launchPersistentContext(profile,options);
     context.setDefaultTimeout(7000);
-    let page=context.pages()[0];
+    page=context.pages()[0];
+    await startCoverage(page);
     const click=(name)=>page.getByRole('button',{name,exact:true}).click();
     const fill=(name,value)=>page.getByLabel(name,{exact:true}).fill(value);
     const select=(name,value)=>page.getByLabel(name,{exact:true}).selectOption(value);
@@ -76,10 +77,12 @@ test('create, edit, archive, filter and reopen projects, objectives, tasks and s
     await select('Projects','archived');
     await click('Filter');
     assert.match(await page.locator('[data-project]').innerText(),/Révisé/);
+    await stopCoverage(page);
     await context.close();
     context=await chromium.launchPersistentContext(profile,options);
     context.setDefaultTimeout(7000);
     page=context.pages()[0];
+    await startCoverage(page);
     await page.goto(origin);
     await select('Projects','archived');
     await click('Filter');
@@ -109,6 +112,7 @@ test('create, edit, archive, filter and reopen projects, objectives, tasks and s
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'),'ar');
   }finally{
+    await stopCoverage(page);
     await context?.close();
     server.kill();
     await closed;
