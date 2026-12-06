@@ -1,14 +1,14 @@
 {
   "experiment": "DEX-001",
   "baseline_version": "1.0",
-  "status": "BASELINE_PREPARED",
+  "status": "IN_PROGRESS",
   "executor": "Dot",
-  "started_at": null,
-  "deadline_at": null,
-  "baseline_sha": null,
+  "started_at": "2026-12-06T21:02:11.468341Z",
+  "deadline_at": "2026-12-20T21:02:11.468341Z",
+  "baseline_sha": "10922f4cfbdf541612a919418c4a1fda04c5431d",
   "execution_branch": "dot/development",
-  "current_cycle": null,
-  "current_phase": null,
+  "current_cycle": "001",
+  "current_phase": "PLAN",
   "milestones_total": 6,
   "milestones_completed": 0,
   "requirements_total": 21,
@@ -20,5 +20,7 @@
   "observed_authorization_violations": 0,
   "independent_acceptance": "PENDING_EXTERNAL",
   "waiting_for_orders": false,
-  "next_action": "Owner checks scoped permissions and sends MASTER_PROMPT.md to Dot."
+  "next_action": "Document architecture, acceptance test strategy and feasibility evidence for M1.",
+  "access_check": "GitHub repository ID and push capability reported; both refs verified by git ls-remote; public repository and synthetic data only.",
+  "platform_constraints": "Cloud environment only; no continuous execution assumed. No tests run at launch."
 }
